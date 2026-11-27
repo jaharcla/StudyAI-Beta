@@ -55,3 +55,57 @@
 
 .hub-head-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end}
 @media(max-width:760px){.hub-head-actions{width:100%;justify-content:flex-start}}
+
+/* Relay-driven CourseHub remodel (branch remodel/relay, RELAY_USAGE.md calls 1-5).
+   Call 2 RANK:1/ORDER:first/EMP:high, SPACE:lg: one clear focal point. */
+.hub-heading{min-width:0}
+.hub-heading .eyebrow{display:block;margin-bottom:2px;color:#7ea8bd;letter-spacing:.17em}
+.hub-head h2{font-size:clamp(24px,2.6vw,32px);margin:6px 0 10px;color:#f2f8ff}
+.hub-head p{font-size:13px;line-height:1.65;color:#b5c7de;max-width:640px}
+.hub-summary{margin:28px 0 26px;gap:14px}
+.hub-summary>div{padding:18px}
+.hub-summary strong{font-size:31px}
+
+/* A11Y:tap-44 / BOUND:wrap (call 3) — every control meets a 44px target and
+   action rows wrap instead of overflowing on narrow viewports. */
+.hub-head-actions{gap:10px}
+.hub-action,.hub-refresh,.hub-search button,.hub-recover{min-height:44px}
+.hub-refresh{width:44px;padding:0;font-size:18px;line-height:1;text-align:center}
+.hub-primary{background:linear-gradient(125deg,#83e7c4,#58cba5);border-color:#83e7c4;color:#09251f;font-size:13px}
+.hub-search{flex-wrap:wrap}
+.hub-search input{flex:1 1 220px;min-height:44px}
+.hub-search button{flex:0 0 auto;min-width:92px}
+.hub-tools{gap:18px;margin-top:28px;padding-top:14px}
+.hub-tools>section{min-width:0}
+.hub-tools .hub-action{width:100%}
+.hub-hint{font-size:11px;color:#9db4cf;margin:7px 0 0;min-height:15px}
+
+/* Call 1: STATE:loading + FEEDBACK:inline + A11Y:role + TONE:warning/surface.
+   Call 5: STATE:error + FEEDBACK:banner + RECOVER:confirm. */
+.hub-state{display:flex;align-items:center;gap:14px;border-radius:12px;padding:14px 16px;margin-top:18px;font-size:12px;line-height:1.6}
+.hub-state>div{flex:1;min-width:0}
+.hub-state strong{display:block;font-size:13px;margin-bottom:3px}
+.hub-state p{margin:0;color:#b9cade;line-height:1.55}
+.hub-state-badge{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;font-size:15px;font-weight:800}
+.hub-state-loading{background:#153b40;border:1px solid #2d736c;color:#c7eeea}
+.hub-state-loading .hub-state-badge{background:#2d736c;color:#e6fffa}
+.hub-state-empty{background:#123142;border:1px solid #3c6b74;color:#c8e7e5}
+.hub-state-empty .hub-state-badge{background:#2d6b60;color:#c8ffe9}
+.hub-state-error{background:#4a3038;border:1px solid #8c5b63;color:#ffd9da}
+.hub-state-error .hub-state-badge{background:#8c5b63;color:#fff}
+.hub-state-compact{padding:11px 13px;margin-top:12px}
+.hub-recover{flex:none;background:transparent;border:1px solid currentColor;border-radius:9px;padding:8px 12px;min-height:44px;color:inherit;font-weight:800;font-size:12px;white-space:nowrap}
+.hub-recover:hover{background:#ffffff12}
+
+/* DATA:many + BOUND:wrap (call 3): long result lists stay bounded and scrollable. */
+.hub-result{max-height:min(370px,42vh);overflow:auto}
+.hub-match button{min-height:44px;white-space:normal}
+
+@media(max-width:760px){
+  .hub-summary{grid-template-columns:1fr 1fr;gap:8px}
+  .hub-summary>div:first-child{grid-column:1/-1}
+  .hub-head-actions{width:100%;justify-content:flex-start}
+  .hub-state{flex-wrap:wrap}
+  .hub-state>div{flex-basis:100%;order:2}
+  .hub-recover{order:1}
+}
